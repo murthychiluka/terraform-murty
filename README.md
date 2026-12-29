@@ -959,6 +959,7 @@ github.com/CloudTechDevOps/Terraform/root_modules #for my github reference here 
 
 
 -------------------- # connection # ---------------------
+```text
 Connection Block
 You can create one or more connection blocks that describe how to access the remote resource. One use case for providing multiple connections is to have an initial provisioner connect as the root user to set up user accounts and then have subsequent provisioners connect as a user with more limited permissions.
 
@@ -975,7 +976,7 @@ connection {
     host        = self.public_ip
   }
 
-
+```
 ------------------------------## Output Values ## ---------------------------------------------------
 Output values make information about your infrastructure available on the command line, and can expose information for other Terraform configurations to use.
 
