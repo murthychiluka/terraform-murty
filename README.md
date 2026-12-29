@@ -978,6 +978,8 @@ connection {
 
 ```
 ------------------------------## Output Values ## ---------------------------------------------------
+``text
+
 Output values make information about your infrastructure available on the command line, and can expose information for other Terraform configurations to use.
 
 Example:
@@ -999,7 +1001,7 @@ output "instance_arn" {
   
 }
 
-
+```
 ----------------------------------------------------------------------------------------------
 ##conditions meta arguments :
 ```text
