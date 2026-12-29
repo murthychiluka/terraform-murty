@@ -228,10 +228,10 @@ So, in this example, data source is being used to get data about the vpc and sub
 
  ------------ #### Terraform Import ####-----------------------------
 
-Why Terraform Impoert?
-Terraform is a relatively new technology and adopting it to manage an organisation’s cloud resources might take some time and effort. The lack of human resources and the steep learning curve involved in using Terraform effectively causes teams to start using cloud infrastructure directly via their respective web consoles.
+Why Terraform Import?
+Terraform is a relatively new technology, and adopting it to manage an organisation’s cloud resources might take some time and effort. The lack of human resources and the steep learning curve involved in using Terraform effectively causes teams to start using cloud infrastructure directly via their respective web consoles.
 
-For that matter, any kind of IaC method (CloudFormation, Azure ARM templates, Pulumi, etc.) requires some training and real-time scenario handling experience. Things get especially complicated when dealing with concepts like states and remote backends. In a worst case scenario, you can lose the terraform.tfstate file. Luckily, you can use the import functionality to rebuild it.
+For that matter, any kind of IaC method (CloudFormation, Azure ARM templates, Pulumi, etc.) requires some training and real-time scenario handling experience. Things get especially complicated when dealing with concepts like states and remote backends. In a worst-case scenario, you can lose the terraform.tfstate file. Luckily, you can use the import functionality to rebuild it.
 
 Getting the pre-existing cloud resources under the Terraform management is facilitated by Terraform import. import is a Terraform CLI command which is used to read real-world infrastructure and update the state, so that future updates to the same set of infrastructure can be applied via IaC.
 
@@ -298,7 +298,7 @@ As discussed earlier, Terraform import does not generate the configuration files
 
 However, if you don’t mind not seeing colorful output on CLI, you can begin adding all the arguments you know. But this is not a foolproof approach, because normally the infrastructure you may have to import will not have been created by you. So it is best to skip a few arguments anyway.
 
-In a moment we will take a look at how to adjust our configuration to reflect the exact resource. For now, append the main.tf file with EC2 config. For example, I have used the below config. The only reason I have included ami and instance_type attribute, is that they are the required arguments for aws_instance resource block.
+In a moment, we will take a look at how to adjust our configuration to reflect the exact resource. For now, append the main.tf file with EC2 config. For example, I have used the config below. The only reason I have included ami and instance_type attributes is that they are the required arguments for the aws_instance resource block.
 
 resource "aws_instance" "myvm" {
  ami           = "unknown"(we need to add from state file reference)
@@ -321,12 +321,12 @@ Import successful!
 
 The resources that were imported are shown above. These resources are now in
 your Terraform state and will henceforth be managed by Terraform.
-The above command maps the aws_instance.myvm configuration to the EC2 instance using the ID. By mapping I mean that the state file now “knows” the existence of the EC2 instance with the given ID. The state file also contains information about each attribute of this EC2 instance, as it has fetched the same using the import command.
+The above command maps the aws_instance.myvm configuration to the EC2 instance using the ID. By mapping, I mean that the state file now “knows” the existence of the EC2 instance with the given ID. The state file also contains information about each attribute of this EC2 instance, as it has fetched the same using the import command.
 
 5. Observe State Files and Plan Output
-Please notice that the directory now also contains terraform.tfstate file. This file was generated after the import command was successfully run. Take a moment to go through the contents of this file.
+Please notice that the directory now also contains a terraform.tfstate file. This file was generated after the import command was successfully run. Take a moment to go through the contents of this file.
 
-Right now our configuration does not reflect all the attributes. Any attempt to plan/apply this configuration will fail because we have not adjusted the values of its attributes. To close the gap in configuration files and state files, run terraform plan and observe the output.
+Right now, our configuration does not reflect all the attributes. Any attempt to plan/apply this configuration will fail because we have not adjusted the values of its attributes. To close the gap in configuration files and state files, run terraform plan and observe the output.
 
 .
 .
@@ -356,7 +356,7 @@ At this point, it is important to understand that the terraform.tfstate file is 
 
 The use of the word “minimum” is intentional here. Right now, you need to focus on not replacing the given EC2 instance, but rather aligning the configuration so that the replacement can be avoided. Eventually, you would achieve a state of 0 difference.
 
-Observe the plan output, and find all those attributes which cause the replacement. The plan output will highlight the same. In our example, the only attribute that causes replacement is the AMI ID. Closing this gap should avoid the replacement of the EC2 instance.
+Observe the plan output and find all those attributes that cause the replacement. The plan output will highlight the same. In our example, the only attribute that causes replacement is the AMI ID. Closing this gap should avoid the replacement of the EC2 instance.
 
 Change the value of ami from “unknown” to what is highlighted in the plan output, and run terraform plan again. Notice the output.
 
@@ -443,10 +443,10 @@ locals:        Defines local values that can be used within the configuration fi
 -----------------------------------------------------------------------
                 ### depends_on ###
 ------------------------------------------------------------------------
-Terraform has a feature of identifying resource dependency. This means that Terraform internally knows the sequence in which the dependent resources needs to be created whereas the independent resources are created parallelly.
+Terraform has a feature of identifying resource dependencies. This means that Terraform internally knows the sequence in which the dependent resources need to be created, whereas the independent resources are created in parallel.
 
-But in some scenarios, some dependencies are there that cannot be automatically inferred by Terraform. In these scenarios, a resource relies on some other resource’s behaviour but it doesn’t access any of the resource’s data in arguments.
-For those dependencies, we’ll use depends_on meta-argument to explicitly define the dependency.
+But in some scenarios, some dependencies are there that cannot be automatically inferred by Terraform. In these scenarios, a resource relies on some other resource’s behaviour, but it doesn’t access any of the resource’s data in arguments.
+For those dependencies, we’ll use the depends_on meta-argument to explicitly define the dependency.
 
 depends_on meta-argument must be a list of references to other resources in the same calling resource.
 
@@ -526,7 +526,7 @@ resource "aws_iam_instance_profile" "example_profile" {
   role = aws_iam_role.example_role.name
 }
 
-### Create EC2 instance and attache IAM role
+### Create EC2 instance and attach IAM role
 resource "aws_instance" "example_instance" {
   instance_type        = var.ec2_instance_type
   ami                  = var.image_id
@@ -537,11 +537,11 @@ resource "aws_instance" "example_instance" {
 --------------------------------------------------
                  ### count ###
 ----------------------------------------------------
-In Terraform, a resource block actually configures only one infrastructure object by default. If we want multiple resources with same configurations, we can define the count meta-argument. This will reduce the overhead of duplicating the resource block that number of times.
+In Terraform, a resource block actually configures only one infrastructure object by default. If we want multiple resources with the same configurations, we can define the count meta-argument. This will reduce the overhead of duplicating the resource block that number of times.
 
-count require a whole number and will then create that resource that number of times. To identify each of them, we use the count.index which is the index number corresponds to each resource. The index ranges from 0 to count-1.
+count requires a whole number and will then create that resource that number of times. To identify each of them, we use the count. index, which is the index number that corresponds to each resource. The index ranges from 0 to count-1.
 
-This argument is specified in resources as well as in modules (Terraform version 0.13+). Also, count meta-argument cannot be used with for_each.
+This argument is specified in resources as well as in modules (Terraform version 0.13+). Also, the count meta-argument cannot be used with for_each.
 
 example:1
 
@@ -589,7 +589,7 @@ resource "aws_instance" "sandbox" {
 
 -------------------## for_each ##------------------------------------
 
-As specified in the count meta-argument, that the default behaviour of a resource is to create a single infrastructure object which can be overridden by using count, but there is one more flexible way of doing the same which is by using for_each meta argument.
+As specified in the count meta-argument, the default behaviour of a resource is to create a single infrastructure object, which can be overridden by using count, but there is one more flexible way of doing the same, which is by using the for_each meta-argument.
 
 The for_each meta argument accepts a map or set of strings. Terraform will create one instance of that resource for each member of that map or set. To identify each member of the for_each block, we have 2 objects:
 
@@ -621,7 +621,7 @@ resource "aws_instance" "sandbox" {
   instance_type = var.instance_type
   for_each      = var.sandboxes
   tags = {
-    Name = each.value # for a set, each.value and each.key is the same
+    Name = each. value # for a set, each. value and each.key are the same
   }
 }
 
@@ -634,8 +634,8 @@ resource "aws_instance" "sandbox" {
 ------------------------------------------------------------------
                        ### multi provider ###
 -----------------------------------------------------------------
-provider meta-argument specifies which provider to be used for a resource. This is useful when you are using multiple providers which is usually used when you are creating multi-region resources. For differentiating those providers, you use an alias field.
-The resource then reference the same alias field of the provider as provider.alias to tell which one to use.
+provider meta-argument specifies which provider to use for a resource. This is useful when you are using multiple providers, which is usually used when you are creating multi-region resources. For differentiating those providers, you use an alias field.
+The resource then references the same alias field of the provider as provider. alias to tell which one to use.
 
 Ex:
 # Provider-1 for us-east-1 (Default Provider)
@@ -661,13 +661,14 @@ resource "aws_s3_bucket" "test2" {
 
 
 --------------## Lifecycycle ##----------------------------------
-
+```text
 What is Terraform Lifecycle Meta-Argument?
 
 The Terraform lifecycle is a nested configuration block within a resource block.  The lifecycle meta-argument can be used to specify how Terraform should handle the creation, modification, and destruction of resources. Meta-arguments are arguments used in resource blocks.
 
 Terraform Lifecycle Meta-Argument Example
-he lifecycle meta-argument can be used within any resource block like so:
+The lifecycle meta-argument can be used within any resource block like so:
+```
 
 Ex:resource "aws_instance" "test" {
     ami = "ami-0440d3b780d96b29d"
@@ -708,7 +709,7 @@ lifecycle {
   create_before_destroy = true
 }
 prevent_destroy
-This lifecycle option prevents Terraform from accidentally removing critical resources. This is useful to avoid downtime when a change would result in the destruction and recreation of resource. This block should be used only when necessary as it will make certain configuration changes impossible.
+This lifecycle option prevents Terraform from accidentally removing critical resources. This is useful to avoid downtime when a change would result in the destruction and recreation of a resource. This block should be used only when necessary as it will make certain configuration changes impossible.
 
 lifecycle {
   prevent_destroy = true
@@ -743,7 +744,7 @@ lifecycle {
 
 ------------------------## Locals ####################
 
-A local value assigns a name to an expressions so you can use the name multiple times within a module. It is helpful to avoid repeating the same values or expressions multiple times in a configuration, but if overused they can also make a configuration hard to read . Locals values are not set by the user input or values in terraform files, instead, they are set ‘locally’ to the configuration .
+A local value assigns a name to an expression so you can use the name multiple times within a module. It is helpful to avoid repeating the same values or expressions multiple times in a configuration, but if overused, they can also make a configuration hard to read. Local values are not set by user input or values in Terraform files; instead, they are set ‘locally’ to the configuration.
 
 Ex:
 
@@ -771,7 +772,7 @@ Terraform includes the concept of provisioners as a measure of pragmatism, knowi
 
 Provisioners can be used to model specific actions on the local machine or on a remote machine in order to prepare servers or other infrastructure objects for service.
 File Provisioner:
-The file provisioner is used to copy files or directories from the machine executing the terraform apply to the newly created resource.  The file provisioner can connect to the resource using either ssh or winrm connections.
+The file provisioner is used to copy files or directories from the machine executing the terraform apply to the newly created resource.  The file provisioner can connect to the resource using either SSH or WinRM connections.
 
 The file provisioner can upload a complete directory to the remote machine.
 
@@ -789,7 +790,7 @@ resource "aws_instance" "web" {
 local-exec Provisioner:
 The local-exec provisioner invokes a local executable after a resource is created. This invokes a process on the machine running Terraform, not on the resource.
 
-Basically, this provisioner is used when you want to perform some tasks onto your local machine where you have installed the terraform. So local-exec provisioner is never used to perform any task on the remote machine. It will always be used to perform local operations onto your local machine.
+Basically, this provisioner is used when you want to perform some tasks on your local machine where you have installed Terraform. So the local-exec provisioner is never used to perform any task on the remote machine. It will always be used to perform local operations on your local machine.
 
 resource "aws_instance" "web" {
   # ...
@@ -799,7 +800,7 @@ resource "aws_instance" "web" {
   }
 }
 remote-exec Provisioner:
-As the name suggests remote-exec provisioner is always going to work on the remote machine. With the help of this, you can specify the commands of shell scripts that want to execute on the remote machine. The remote-exec provisioner invokes a script on a remote resource after it is created. This can be used to run a configuration management tool, bootstrap into a cluster, etc. It requires a connection and supports both ssh and winrm.
+As the name suggests, the remote-exec provisioner is always going to work on the remote machine. With the help of this, you can specify the commands or shell scripts that you want to execute on the remote machine. The remote-exec provisioner invokes a script on a remote resource after it is created. This can be used to run a configuration management tool, bootstrap into a cluster, etc. It requires a connection and supports both SSH and WinRM.
 
 resource "aws_instance" "web" {
   # ...
@@ -821,7 +822,7 @@ resource "aws_instance" "web" {
 ]
  }
 }
-It can be used inside the Terraform resource object and in that case, it will be invoked once the resource is created, or it can be used inside a null resource which is my preferred approach as it separates this non-terraform behavior from the real terraform behavior.
+It can be used inside the Terraform resource object, and in that case, it will be invoked once the resource is created, or it can be used inside a null resource, which is my preferred approach as it separates this non-Terraform behavior from the real Terraform behavior.
 
 
 
@@ -1000,6 +1001,7 @@ output "instance_arn" {
 
 ----------------------------------------------------------------------------------------------
 ##conditions meta arguments :
+```text
 
 variable "aws_region" {
   description = "The region in which to create the infrastructure"
@@ -1012,6 +1014,7 @@ variable "aws_region" {
   }
 }
 
+```
 provider "aws" {
   region = var.aws_region
    
