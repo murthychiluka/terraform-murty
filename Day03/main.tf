@@ -28,7 +28,7 @@ resource "aws_instance" "main" {
   ami           = var.ami_id
   instance_type = var.instance_type
   subnet_id     = aws_subnet.main.id
-  security_groups = [aws_security_group.main.name]
+  vpc_security_group_ids = [aws_security_group.main.id]
 
   tags = {
     Name = "${var.tags["Project"]}-${var.tags["Environment"]}"
